@@ -1,5 +1,7 @@
 {
   "FolderOrderSettings":[
+    {"name":"graph testing","order":3,"path":"folders/graph testing.yy",},
+    {"name":"wrapper","order":4,"path":"folders/graph testing/wrapper.yy",},
     {"name":"LDtkParser Demo","order":2,"path":"folders/LDtkParser Demo.yy",},
     {"name":"Rooms","order":5,"path":"folders/LDtkParser Demo/Rooms.yy",},
     {"name":"Sprites","order":7,"path":"folders/LDtkParser Demo/Sprites.yy",},
@@ -7,9 +9,13 @@
     {"name":"LDtkParser","order":1,"path":"folders/LDtkParser.yy",},
   ],
   "ResourceOrderSettings":[
+    {"name":"Arrow","order":2,"path":"objects/Arrow/Arrow.yy",},
+    {"name":"Door","order":1,"path":"objects/Door/Door.yy",},
+    {"name":"LDtkRoomResizer","order":2,"path":"objects/LDtkRoomResizer/LDtkRoomResizer.yy",},
     {"name":"oEmpty","order":1,"path":"objects/oEmpty/oEmpty.yy",},
     {"name":"oLDtk_test","order":2,"path":"objects/oLDtk_test/oLDtk_test.yy",},
     {"name":"oLink","order":3,"path":"objects/oLink/oLink.yy",},
+    {"name":"rLDtkLoader","order":1,"path":"rooms/rLDtkLoader/rLDtkLoader.yy",},
     {"name":"LDtk_EntGraph_funcs","order":4,"path":"scripts/LDtk_EntGraph_funcs/LDtk_EntGraph_funcs.yy",},
     {"name":"LDtk_IntGrid_funcs","order":3,"path":"scripts/LDtk_IntGrid_funcs/LDtk_IntGrid_funcs.yy",},
     {"name":"LDtkParser","order":2,"path":"scripts/LDtkParser/LDtkParser.yy",},

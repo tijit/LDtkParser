@@ -74,7 +74,9 @@ global.ldtk_world_info= {// World and Level info is loaded here
      */
     layout: "",
     
+	// call buildLevelNameMap(), set first parameter to true if live reloading
 	level_name_map: undefined, // key: level.iid, value: name (level.identifier)
+	level_name_array: undefined,
 	
     level: {
     /* Inside here will be the data for each level.
@@ -194,19 +196,7 @@ function LDtkLoad(level_name=undefined) {
 	
 	var level = undefined
 	
-	// build a map of iid -> identifier for levels for lookup
-	// needed for entity refs in different levels
-	// TODO: test with LDTK_LIVE enabled. iid's may change on save?
-	if (global.ldtk_world_info.level_name_map == undefined) {
-		global.ldtk_world_info.level_name_map = {};
-		for(var i = 0; i < array_length(data.levels); ++i) {
-			var _level = data.levels[i]
-			var _level_name = _level.identifier
-			
-			var _level_iid = _level.iid;
-			global.ldtk_world_info.level_name_map[$ _level_iid] = _level_name;
-		}
-	}
+	
 	
 	for(var i = 0; i < array_length(data.levels); ++i) {
 		var _level = data.levels[i]

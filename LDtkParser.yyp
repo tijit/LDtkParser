@@ -10,6 +10,8 @@
   },
   "defaultScriptType":1,
   "Folders":[
+    {"$GMFolder":"","%Name":"graph testing","folderPath":"folders/graph testing.yy","name":"graph testing","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"wrapper","folderPath":"folders/graph testing/wrapper.yy","name":"wrapper","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"LDtkParser Demo","folderPath":"folders/LDtkParser Demo.yy","name":"LDtkParser Demo","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Objects","folderPath":"folders/LDtkParser Demo/Objects.yy","name":"Objects","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Rooms","folderPath":"folders/LDtkParser Demo/Rooms.yy","name":"Rooms","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -30,13 +32,19 @@
   },
   "name":"LDtkParser",
   "resources":[
+    {"id":{"name":"Arrow","path":"objects/Arrow/Arrow.yy",},},
+    {"id":{"name":"Door","path":"objects/Door/Door.yy",},},
+    {"id":{"name":"LDtkRoomResizer","path":"objects/LDtkRoomResizer/LDtkRoomResizer.yy",},},
     {"id":{"name":"oEmpty","path":"objects/oEmpty/oEmpty.yy",},},
     {"id":{"name":"oLDtk_test","path":"objects/oLDtk_test/oLDtk_test.yy",},},
     {"id":{"name":"oLDtk","path":"objects/oLDtk/oLDtk.yy",},},
     {"id":{"name":"oLink","path":"objects/oLink/oLink.yy",},},
+    {"id":{"name":"Player","path":"objects/Player/Player.yy",},},
+    {"id":{"name":"rLDtkLoader","path":"rooms/rLDtkLoader/rLDtkLoader.yy",},},
     {"id":{"name":"rLDtkTest1","path":"rooms/rLDtkTest1/rLDtkTest1.yy",},},
     {"id":{"name":"LDtk_EntGraph_funcs","path":"scripts/LDtk_EntGraph_funcs/LDtk_EntGraph_funcs.yy",},},
     {"id":{"name":"LDtk_IntGrid_funcs","path":"scripts/LDtk_IntGrid_funcs/LDtk_IntGrid_funcs.yy",},},
+    {"id":{"name":"LDtk_wrapper_funcs","path":"scripts/LDtk_wrapper_funcs/LDtk_wrapper_funcs.yy",},},
     {"id":{"name":"LDtkParser","path":"scripts/LDtkParser/LDtkParser.yy",},},
     {"id":{"name":"sRedSquare","path":"sprites/sRedSquare/sRedSquare.yy",},},
     {"id":{"name":"sTest","path":"sprites/sTest/sTest.yy",},},
@@ -49,6 +57,7 @@
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
     {"roomId":{"name":"rLDtkTest1","path":"rooms/rLDtkTest1/rLDtkTest1.yy",},},
+    {"roomId":{"name":"rLDtkLoader","path":"rooms/rLDtkLoader/rLDtkLoader.yy",},},
   ],
   "templateType":null,
   "TextureGroups":[
