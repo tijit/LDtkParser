@@ -74,6 +74,8 @@ global.ldtk_world_info= {// World and Level info is loaded here
      */
     layout: "",
     
+	level_name_map: undefined, // key: level.iid, value: name (level.identifier)
+	
     level: {
     /* Inside here will be the data for each level.
      *=============================================   
@@ -158,14 +160,14 @@ function LDtkMappings(mappings) {
 ///@function	LDtkLoad([level_name])
 ///@desc			Loads a level from an LDtk project specified in __ldtk_config.file
 ///@param		{String} [level_name]
-function LDtkLoad(level_name) {
+function LDtkLoad(level_name=undefined) {
 	__LDtkTrace("Starting to load!")
 	
 	var config = global.__ldtk_config
 	
 	#region Find the file
 	
-	if is_undefined(argument[0]) or level_name == "" {
+	if is_undefined(level_name) or level_name == "" {
 		if config.level_name != ""
 			level_name = config.level_name
 		else
@@ -191,6 +193,20 @@ function LDtkLoad(level_name) {
 	#region Find the current level
 	
 	var level = undefined
+	
+	// build a map of iid -> identifier for levels for lookup
+	// needed for entity refs in different levels
+	// TODO: test with LDTK_LIVE enabled. iid's may change on save?
+	if (global.ldtk_world_info.level_name_map == undefined) {
+		global.ldtk_world_info.level_name_map = {};
+		for(var i = 0; i < array_length(data.levels); ++i) {
+			var _level = data.levels[i]
+			var _level_name = _level.identifier
+			
+			var _level_iid = _level.iid;
+			global.ldtk_world_info.level_name_map[$ _level_iid] = _level_name;
+		}
+	}
 	
 	for(var i = 0; i < array_length(data.levels); ++i) {
 		var _level = data.levels[i]
@@ -225,6 +241,8 @@ function LDtkLoad(level_name) {
 	var level_w = level.pxWid
 	var level_h = level.pxHei
 	
+	// note to evoleo: u canot set the size of a room you are already in,
+	// so this does nothing
 	room_set_width(room, level_w)
 	room_set_height(room, level_h)
 	
@@ -232,18 +250,19 @@ function LDtkLoad(level_name) {
 	room_height = level_h
 	
     // Update level info
-    with(global.ldtk_world_info.level[$ _level.identifier]){
-        name= _level.identifier;
+	global.ldtk_world_info.level[$ level.identifier] ??= { };
+    with(global.ldtk_world_info.level[$ level.identifier]){
+        name= level.identifier;
         
-        x= _level.worldX; // World coordinate in pixels for when the world layour is GridVania / Free, otherwise it defaults to -1
-        y= _level.worldY; // .
-        depth= _level.worldDepth;// Index that represents the "depth" of the level in the world. Default is 0, greater means "above", lower means "below".
+        x= level.worldX; // World coordinate in pixels for when the world layour is GridVania / Free, otherwise it defaults to -1
+        y= level.worldY; // .
+        depth= level.worldDepth;// Index that represents the "depth" of the level in the world. Default is 0, greater means "above", lower means "below".
         //............................... This value is mostly used for display only and is intended to make stacking of levels easier to manage.
         
         // Import level's custom fields
         self.field= {};
-        for(var i= array_length(_level.fieldInstances)-1; i >= 0; i--){
-            self.field[$ _level.fieldInstances[i].__identifier]= _level.fieldInstances[i].__value;
+        for(var i= array_length(level.fieldInstances)-1; i >= 0; i--){
+            self.field[$ level.fieldInstances[i].__identifier]= level.fieldInstances[i].__value;
         }
     }
     
@@ -269,7 +288,7 @@ function LDtkLoad(level_name) {
             window_set_color(gm_BGR);
         }
         
-        global.ldtk_world_info.level[$ _level_name].bg_color= gm_BGR;
+        global.ldtk_world_info.level[$ level.identifier].bg_color= gm_BGR;
     }
     
 	#region Handle layers
@@ -279,6 +298,9 @@ function LDtkLoad(level_name) {
 	var created_entities = [] // an array of { inst, object_id }
 	var entity_references = {}
 	var entity_refs = [] // an array of { inst, gm_field_name, ref }
+	
+	var entity_graph = new __ldtk_ent_graph();
+	var ref_iid, ref_level;
 	
 	// for each layer
 	for(var i = 0; i < array_length(level.layerInstances); i++) {
@@ -336,8 +358,17 @@ function LDtkLoad(level_name) {
 					var _x = entity.px[0] + this_layer.__pxTotalOffsetX
 					var _y = entity.px[1] + this_layer.__pxTotalOffsetY
 					
-					var inst = instance_create_layer(_x, _y, gm_layer_id, oEmpty)
-					array_push(created_entities, { inst, object_id, fields: undefined })
+					//var inst = instance_create_layer(_x, _y, gm_layer_id, oEmpty)
+					//array_push(created_entities, { inst, object_id, fields: undefined })
+					
+					var inst = {
+						x: _x,
+						y: _y,
+						gm_layer_id,
+						object_id,
+						gm_instance_id: noone,
+						fields: { },
+					};
 					
 					// add to entity_reference
 					entity_references[$ entity.iid] = inst
@@ -350,18 +381,16 @@ function LDtkLoad(level_name) {
 						var sw = sprite_get_width(spr)
 						var sh = sprite_get_height(spr)
 					
-						inst.image_xscale = entity.width / sw
-						inst.image_yscale = entity.height / sh
+						inst.fields.image_xscale = entity.width / sw
+						inst.fields.image_yscale = entity.height / sh
 					}
 					else {
-						inst.image_xscale = 1
-						inst.image_yscale = 1
+						inst.fields.image_xscale = 1
+						inst.fields.image_yscale = 1
 					}
 					
 					#endregion
 					#region Load the fields
-					
-					var fields_struct = {}
 					
 					// for each field of the entity
 					for(var f = 0; f < array_length(entity.fieldInstances); ++f) {
@@ -396,13 +425,22 @@ function LDtkLoad(level_name) {
 								}
 								break
 							case "EntityRef":
-								// add to entity_refs so we can add the proper reference later
-								array_push(entity_refs, {
-									inst,
-									gm_field_name,
-									ref: field_value.entityIid
-								})
-								field_value = noone // a placeholder to be resolved to an actual instance
+								// allow pointers to other instances be missing
+								ref_iid = undefined;
+								ref_level = level.identifier;
+								
+								if (is_struct(field_value)) {
+									ref_iid = field_value.entityIid;
+									ref_level = global.ldtk_world_info.level_name_map[$ field_value.levelIid];
+									
+									entity_graph.insertEdge(entity.iid, field_value.entityIid, gm_field_name);
+								}
+								else {
+									// GMS2: undefined
+									// GMRT: null
+									//show_debug_message($"field_value: {field_value}");
+									field_value = noone;
+								}
 								break
 							default:
 								if (string_pos("LocalEnum", field_type)) {
@@ -430,14 +468,8 @@ function LDtkLoad(level_name) {
 						#endregion
 						
 						// set the value
-						variable_struct_set(fields_struct, gm_field_name, field_value)
+						inst.fields[$ gm_field_name] = field_value;
 					}
-					
-					if (config.escape_fields) {
-						inst.__ldtk_fields = fields_struct
-					}
-					
-					array_last(created_entities).fields = fields_struct
 					
 					#endregion
 					
@@ -698,62 +730,43 @@ function LDtkLoad(level_name) {
 	#endregion
 	#region A workaround for entity fields
 	
-	#region instance_change() + set most variables
-	
-	// instance_change() every entity so that we only perform the Create event
-	// after all the fields have been resolved and all the entities have been created
-	for(var j = 0; j < array_length(created_entities); ++j) {
-		var entity = created_entities[j]
-		var inst = entity.inst
-		var object_id = entity.object_id
-		var fields = entity.fields
-		
-		with(inst) {
-			// don't trigger the Create events yet
-			instance_change(object_id, false)
+	var unresolvedRefs = {};
+	// process the graph: get strongly connected components
+	// which makes a tree/DAG 
+	// and sorts entity iids into a sensible instantiation order
+	var order = entity_graph.getInstationOrder();
+	for (var i = 0; i < array_length(order); i++) {
+		var iid = entity_graph.vertexDat[i].iid;
+		var ent = entity_references[$ iid];
+		// iterate over edges of graph and add instance id refs,
+		// or temporary references to the struct with {x,y,gm_layer_id,object_id,fields}
+		var p = entity_graph.edges[i];
+		while (p != noone) {
+			if (entity_references[$ p.ent_iid].gm_instance_id == noone) {
+				// the ref exists but the instance has not been created yet
+				unresolvedRefs[$ p.ent_iid] ??= [];
+				array_push(unresolvedRefs[$ p.ent_iid], { iid, gm_field_name: p.gm_field_name });
+				ent.fields[$ p.gm_field_name] = entity_references[$ p.ent_iid];
+			}
+			else {
+				// everything ok, update the field with the instance
+				ent.fields[$ p.gm_field_name] = entity_references[$ p.ent_iid].gm_instance_id;
+			}
+			p = p.next;
 		}
 		
-		#region Set all entity fields/instace variables
+		var inst = instance_create_layer(ent.x, ent.y, ent.gm_layer_id, ent.object_id, ent.fields);
+		ent.gm_instance_id = inst;
 		
-		var field_names = struct_get_names(fields)
-		var field_names_len = struct_names_count(fields)
-		for(var k = 0; k < field_names_len; ++k) {
-			var field_name = field_names[k]
-			var field_value = fields[$ field_name]
-			
-			variable_instance_set(inst, field_name, field_value)
+		if (unresolvedRefs[$ iid] != undefined) {
+			var arr = unresolvedRefs[$ iid];
+			while (array_length(arr) > 0) {
+				var next = array_pop(arr);
+				variable_instance_set(entity_references[$ next.iid].gm_instance_id, next.gm_field_name, inst);
+			}
 		}
 		
-		#endregion
 	}
-	
-	#endregion
-	#region Resolve entity ref fields
-	
-	for (var j = 0; j < array_length(entity_refs); ++j) {
-		var entity_ref = entity_refs[j]
-		var gm_inst = entity_ref.inst
-		var target_field = entity_ref.gm_field_name
-		
-		var entity_ref_inst = entity_references[$ entity_ref.ref]
-					
-		variable_instance_set(gm_inst, target_field, entity_ref_inst)
-		variable_struct_set(gm_inst.__ldtk_fields, target_field, entity_ref_inst)
-	}
-	
-	#endregion
-	#region Trigger the Create events
-	
-	for(var j = 0; j < array_length(created_entities); ++j) {
-		var entity = created_entities[j]
-		var inst = entity.inst
-		
-		with(inst) {
-			event_perform(ev_create, 0)
-		}
-	}
-	
-	#endregion
 	
 	#endregion
 	

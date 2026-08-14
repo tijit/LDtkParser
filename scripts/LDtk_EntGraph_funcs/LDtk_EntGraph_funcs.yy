@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"LDtk_EntGraph_funcs",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"LDtk_EntGraph_funcs",
+  "parent":{
+    "name":"LDtkParser",
+    "path":"folders/LDtkParser.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
