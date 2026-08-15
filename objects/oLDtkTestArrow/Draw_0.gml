@@ -1,1 +1,1 @@
-draw_arrow(x, y, xto, yto, 5);
+draw_arrow(x, y, xto, yto, 8);

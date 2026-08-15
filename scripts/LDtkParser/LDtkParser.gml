@@ -78,6 +78,8 @@ global.ldtk_world_info= {// World and Level info is loaded here
 	level_name_map: ds_map_create(), // key: level.iid, value: name (level.identifier)
 	level_name_array: [],
 	
+	spawn_entity: undefined,
+	
     level: {
     /* Inside here will be the data for each level.
      *=============================================   
@@ -165,8 +167,6 @@ function LDtkMappings(mappings) {
 function LDtkLoad(level_name=undefined) {
 	__LDtkTrace("Starting to load!")
 	
-	
-	
 	var config = global.__ldtk_config
 	
 	#region Find the file
@@ -240,8 +240,7 @@ function LDtkLoad(level_name=undefined) {
 	var level_w = level.pxWid
 	var level_h = level.pxHei
 	
-	// note to evoleo: u canot set the size of a room you are already in,
-	// so this does nothing
+	// this does nothing
 	//room_set_width(room, level_w)
 	//room_set_height(room, level_h)
 	
@@ -294,12 +293,12 @@ function LDtkLoad(level_name=undefined) {
 
 
 	// a workaround for entities and fields
-	var created_entities = [] // an array of { inst, object_id }
+	//var created_entities = [] // an array of { inst, object_id }
 	var entity_references = {}
-	var entity_refs = [] // an array of { inst, gm_field_name, ref }
+	//var entity_refs = [] // an array of { inst, gm_field_name, ref }
 	
 	var entity_graph = new __ldtk_ent_graph();
-	var ref_iid, ref_level;
+	var ref_iid, ref_level, spawner = noone;
 	
 	// for each layer
 	for(var i = 0; i < array_length(level.layerInstances); i++) {
@@ -434,7 +433,12 @@ function LDtkLoad(level_name=undefined) {
 									ref_iid = field_value.entityIid;
 									ref_level = global.ldtk_world_info.level_name_map[? field_value.levelIid];
 									
-									entity_graph.insertEdge(entity.iid, field_value.entityIid, gm_field_name);
+									if (ref_level == level_name) {
+										entity_graph.insertEdge(entity.iid, field_value.entityIid, gm_field_name);
+									}
+									else {
+										//field_value = 
+									}
 								}
 								else {
 									// GMS2: undefined
@@ -759,6 +763,13 @@ function LDtkLoad(level_name=undefined) {
 		
 		var inst = instance_create_layer(ent.x, ent.y, ent.gm_layer_id, ent.object_id, ent.fields);
 		ent.gm_instance_id = inst;
+		
+		if (iid == global.ldtk_world_info.spawn_entity) {
+			global.ldtk_world_info.spawn_entity = undefined;
+			with (inst) {
+				spawnPlayer();
+			}
+		}
 		
 		__LDtkTrace($"Loaded Entity! GM instance id=% ({ent.object_id})", inst);
 		

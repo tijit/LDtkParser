@@ -21,9 +21,9 @@ function LDtkLoadLevel(key) {
 		}
 	}
 	else if (is_struct(key)) {
-		// destination struct {levelIid, entIid}
+		// destination struct {levelIid, entotyIid}
 		name = info.level_name_map[? key.levelIid];
-		// TODO: set spawner entity to key.entIid
+		global.ldtk_world_info.spawn_entity = key.entityIid;
 	}
 	
 	if (name == undefined) {

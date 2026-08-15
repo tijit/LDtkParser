@@ -11,7 +11,7 @@
 	"iid": "103c69d0-96d0-11f1-a0e6-55ca68762d38",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 17,
+	"nextUid": 18,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -435,7 +435,7 @@
 						},
 						{
 							"__identifier": "LDtkTestDoor",
-							"__grid": [15,18],
+							"__grid": [15,6],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": { "tilesetUid": 14, "x": 272, "y": 208, "w": 16, "h": 16 },
@@ -444,7 +444,7 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 12,
-							"px": [240,288],
+							"px": [240,96],
 							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": {
 								"entityIid": "8d7f2570-96d0-11f1-a0e6-31859c280584",
 								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
@@ -455,11 +455,11 @@
 								"params": ["8d7f2570-96d0-11f1-a0e6-31859c280584"]
 							}] }],
 							"__worldX": 240,
-							"__worldY": 288
+							"__worldY": 96
 						},
 						{
 							"__identifier": "LDtkTestDoor",
-							"__grid": [25,18],
+							"__grid": [25,6],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": { "tilesetUid": 14, "x": 272, "y": 208, "w": 16, "h": 16 },
@@ -468,7 +468,7 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 12,
-							"px": [400,288],
+							"px": [400,96],
 							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": {
 								"entityIid": "852563d0-96d0-11f1-a0e6-ad27078e42d6",
 								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
@@ -479,11 +479,11 @@
 								"params": ["852563d0-96d0-11f1-a0e6-ad27078e42d6"]
 							}] }],
 							"__worldX": 400,
-							"__worldY": 288
+							"__worldY": 96
 						},
 						{
 							"__identifier": "LDtkTestArrow",
-							"__grid": [10,11],
+							"__grid": [15,11],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
@@ -492,7 +492,7 @@
 							"width": 16,
 							"height": 16,
 							"defUid": 13,
-							"px": [168,184],
+							"px": [248,184],
 							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
 								"entityIid": "8f8d44f0-96d0-11f1-a0e6-e3c8e74dfce9",
 								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
@@ -502,12 +502,12 @@
 								"id": "V_String",
 								"params": ["8f8d44f0-96d0-11f1-a0e6-e3c8e74dfce9"]
 							}] }],
-							"__worldX": 168,
+							"__worldX": 248,
 							"__worldY": 184
 						},
 						{
 							"__identifier": "LDtkTestArrow",
-							"__grid": [25,7],
+							"__grid": [26,11],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
@@ -516,66 +516,18 @@
 							"width": 16,
 							"height": 16,
 							"defUid": 13,
-							"px": [408,120],
+							"px": [424,184],
 							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
-								"entityIid": "8d7f2570-96d0-11f1-a0e6-31859c280584",
+								"entityIid": "8f1cf6f0-96d0-11f1-a0e6-6f8ade7a7662",
 								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
 								"levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d",
 								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
 							}, "__tile": null, "defUid": 15, "realEditorValues": [{
 								"id": "V_String",
-								"params": ["8d7f2570-96d0-11f1-a0e6-31859c280584"]
+								"params": ["8f1cf6f0-96d0-11f1-a0e6-6f8ade7a7662"]
 							}] }],
-							"__worldX": 408,
-							"__worldY": 120
-						},
-						{
-							"__identifier": "LDtkTestArrow",
-							"__grid": [34,7],
-							"__pivot": [0.5,0.5],
-							"__tags": [],
-							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
-							"__smartColor": "#676767",
-							"iid": "f59061b0-96d0-11f1-a0e6-851a11924a4e",
-							"width": 16,
-							"height": 16,
-							"defUid": 13,
-							"px": [552,120],
-							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
-								"entityIid": "8f8d44f0-96d0-11f1-a0e6-e3c8e74dfce9",
-								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
-								"levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d",
-								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
-							}, "__tile": null, "defUid": 15, "realEditorValues": [{
-								"id": "V_String",
-								"params": ["8f8d44f0-96d0-11f1-a0e6-e3c8e74dfce9"]
-							}] }],
-							"__worldX": 552,
-							"__worldY": 120
-						},
-						{
-							"__identifier": "LDtkTestArrow",
-							"__grid": [32,14],
-							"__pivot": [0.5,0.5],
-							"__tags": [],
-							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
-							"__smartColor": "#676767",
-							"iid": "f5e51160-96d0-11f1-a0e6-9f91c49e8240",
-							"width": 16,
-							"height": 16,
-							"defUid": 13,
-							"px": [520,232],
-							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
-								"entityIid": "8f8d44f0-96d0-11f1-a0e6-e3c8e74dfce9",
-								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
-								"levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d",
-								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
-							}, "__tile": null, "defUid": 15, "realEditorValues": [{
-								"id": "V_String",
-								"params": ["8f8d44f0-96d0-11f1-a0e6-e3c8e74dfce9"]
-							}] }],
-							"__worldX": 520,
-							"__worldY": 232
+							"__worldX": 424,
+							"__worldY": 184
 						},
 						{
 							"__identifier": "LDtkTestDoor",
@@ -589,13 +541,21 @@
 							"height": 32,
 							"defUid": 12,
 							"px": [464,368],
-							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 16, "realEditorValues": [null] }],
+							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": {
+								"entityIid": "a2f9c350-96d0-11f1-a45e-ffc9bc60899c",
+								"layerIid": "4f8ca541-96d0-11f1-a0e6-ebe3ca17ccbf",
+								"levelIid": "4f8ca540-96d0-11f1-a0e6-ffce855457c6",
+								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
+							}, "__tile": null, "defUid": 16, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["a2f9c350-96d0-11f1-a45e-ffc9bc60899c"]
+							}] }],
 							"__worldX": 464,
 							"__worldY": 368
 						},
 						{
 							"__identifier": "LDtkTestDoor",
-							"__grid": [9,25],
+							"__grid": [9,17],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": { "tilesetUid": 14, "x": 272, "y": 208, "w": 16, "h": 16 },
@@ -604,14 +564,22 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 12,
-							"px": [144,400],
-							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 16, "realEditorValues": [null] }],
+							"px": [144,272],
+							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": {
+								"entityIid": "30fe8880-96d0-11f1-a45e-df25e7bf7572",
+								"layerIid": "50439931-96d0-11f1-a0e6-b75127f1ea58",
+								"levelIid": "50439930-96d0-11f1-a0e6-a1c3d17bd830",
+								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
+							}, "__tile": null, "defUid": 16, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["30fe8880-96d0-11f1-a45e-df25e7bf7572"]
+							}] }],
 							"__worldX": 144,
-							"__worldY": 400
+							"__worldY": 272
 						},
 						{
 							"__identifier": "LDtkTestArrow",
-							"__grid": [7,15],
+							"__grid": [6,17],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
@@ -620,7 +588,7 @@
 							"width": 16,
 							"height": 16,
 							"defUid": 13,
-							"px": [120,248],
+							"px": [104,280],
 							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
 								"entityIid": "b5e1a500-96d0-11f1-a45e-eb7ccf56dd54",
 								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
@@ -630,12 +598,12 @@
 								"id": "V_String",
 								"params": ["b5e1a500-96d0-11f1-a45e-eb7ccf56dd54"]
 							}] }],
-							"__worldX": 120,
-							"__worldY": 248
+							"__worldX": 104,
+							"__worldY": 280
 						},
 						{
 							"__identifier": "LDtkTestArrow",
-							"__grid": [12,15],
+							"__grid": [6,22],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
@@ -644,18 +612,50 @@
 							"width": 16,
 							"height": 16,
 							"defUid": 13,
-							"px": [200,248],
+							"px": [104,360],
+							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 15, "realEditorValues": [null] }],
+							"__worldX": 104,
+							"__worldY": 360
+						},
+						{
+							"__identifier": "LDtkTestArrow",
+							"__grid": [29,21],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
+							"__smartColor": "#676767",
+							"iid": "e9813960-96d0-11f1-a45e-21f5e1852351",
+							"width": 16,
+							"height": 16,
+							"defUid": 13,
+							"px": [472,344],
 							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
-								"entityIid": "b57379e0-96d0-11f1-a45e-237ad4163834",
+								"entityIid": "eb856dd0-96d0-11f1-a45e-91591b13349c",
 								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
 								"levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d",
 								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
 							}, "__tile": null, "defUid": 15, "realEditorValues": [{
 								"id": "V_String",
-								"params": ["b57379e0-96d0-11f1-a45e-237ad4163834"]
+								"params": ["eb856dd0-96d0-11f1-a45e-91591b13349c"]
 							}] }],
-							"__worldX": 200,
-							"__worldY": 248
+							"__worldX": 472,
+							"__worldY": 344
+						},
+						{
+							"__identifier": "LDtkTestArrow",
+							"__grid": [37,19],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
+							"__smartColor": "#676767",
+							"iid": "eb856dd0-96d0-11f1-a45e-91591b13349c",
+							"width": 16,
+							"height": 16,
+							"defUid": 13,
+							"px": [600,312],
+							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 15, "realEditorValues": [] }],
+							"__worldX": 600,
+							"__worldY": 312
 						}
 					]
 				},
@@ -790,7 +790,7 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "4f8ca540-96d0-11f1-a0e6-ffce855457c6", "dir": "e" }, { "levelIid": "50439930-96d0-11f1-a0e6-a1c3d17bd830", "dir": "s" } ]
+			"__neighbours": [ { "levelIid": "4f8ca540-96d0-11f1-a0e6-ffce855457c6", "dir": "e" }, { "levelIid": "50439930-96d0-11f1-a0e6-a1c3d17bd830", "dir": "s" }, { "levelIid": "210df530-96d0-11f1-a45e-1d1cb0b8865c", "dir": "w" } ]
 		},
 		{
 			"identifier": "Level_1",
@@ -838,44 +838,28 @@
 					"gridTiles": [],
 					"entityInstances": [
 						{
-							"__identifier": "LDtkTestArrow",
-							"__grid": [8,11],
-							"__pivot": [0.5,0.5],
+							"__identifier": "LDtkTestDoor",
+							"__grid": [10,18],
+							"__pivot": [0,0],
 							"__tags": [],
-							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
-							"__smartColor": "#676767",
-							"iid": "89d27020-96d0-11f1-a45e-b79f002f4325",
-							"width": 16,
-							"height": 16,
-							"defUid": 13,
-							"px": [136,184],
-							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
-								"entityIid": "8a9746c0-96d0-11f1-a45e-a52827c7842d",
-								"layerIid": "4f8ca541-96d0-11f1-a0e6-ebe3ca17ccbf",
-								"levelIid": "4f8ca540-96d0-11f1-a0e6-ffce855457c6",
+							"__tile": { "tilesetUid": 14, "x": 272, "y": 208, "w": 16, "h": 16 },
+							"__smartColor": "#000000",
+							"iid": "a2f9c350-96d0-11f1-a45e-ffc9bc60899c",
+							"width": 32,
+							"height": 32,
+							"defUid": 12,
+							"px": [160,288],
+							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": {
+								"entityIid": "c1f24860-96d0-11f1-a0e6-23357735ca1e",
+								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
+								"levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d",
 								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
-							}, "__tile": null, "defUid": 15, "realEditorValues": [{
+							}, "__tile": null, "defUid": 16, "realEditorValues": [{
 								"id": "V_String",
-								"params": ["8a9746c0-96d0-11f1-a45e-a52827c7842d"]
+								"params": ["c1f24860-96d0-11f1-a0e6-23357735ca1e"]
 							}] }],
-							"__worldX": 776,
-							"__worldY": 184
-						},
-						{
-							"__identifier": "LDtkTestArrow",
-							"__grid": [26,27],
-							"__pivot": [0.5,0.5],
-							"__tags": [],
-							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
-							"__smartColor": "#676767",
-							"iid": "8a9746c0-96d0-11f1-a45e-a52827c7842d",
-							"width": 16,
-							"height": 16,
-							"defUid": 13,
-							"px": [424,440],
-							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 15, "realEditorValues": [] }],
-							"__worldX": 1064,
-							"__worldY": 440
+							"__worldX": 800,
+							"__worldY": 288
 						}
 					]
 				},
@@ -1125,7 +1109,32 @@
 					"seed": 765959,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "LDtkTestDoor",
+							"__grid": [6,16],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 14, "x": 272, "y": 208, "w": 16, "h": 16 },
+							"__smartColor": "#000000",
+							"iid": "30fe8880-96d0-11f1-a45e-df25e7bf7572",
+							"width": 32,
+							"height": 32,
+							"defUid": 12,
+							"px": [96,256],
+							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": {
+								"entityIid": "40d28330-96d0-11f1-a45e-6f5510c8307f",
+								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
+								"levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d",
+								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
+							}, "__tile": null, "defUid": 16, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["40d28330-96d0-11f1-a45e-6f5510c8307f"]
+							}] }],
+							"__worldX": 96,
+							"__worldY": 736
+						}
+					]
 				},
 				{
 					"__identifier": "Tiles",
@@ -1258,7 +1267,149 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d", "dir": "n" }, { "levelIid": "4f8ca540-96d0-11f1-a0e6-ffce855457c6", "dir": "e" } ]
+			"__neighbours": [ { "levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d", "dir": "n" }, { "levelIid": "4f8ca540-96d0-11f1-a0e6-ffce855457c6", "dir": "e" }, { "levelIid": "210df530-96d0-11f1-a45e-1d1cb0b8865c", "dir": "nw" } ]
+		},
+		{
+			"identifier": "Level_3",
+			"iid": "210df530-96d0-11f1-a45e-1d1cb0b8865c",
+			"uid": 17,
+			"worldX": -640,
+			"worldY": 0,
+			"worldDepth": 0,
+			"pxWid": 640,
+			"pxHei": 480,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [],
+			"layerInstances": [
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 40,
+					"__cHei": 30,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "210e1c40-96d0-11f1-a45e-295408e00dbb",
+					"levelId": 17,
+					"layerDefUid": 3,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 1403632,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Tiles",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 15,
+					"__gridSize": 32,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 8,
+					"__tilesetRelPath": "../sprites/sTiles/21121d05-069b-4cac-a7f4-29276ef81c64.png",
+					"iid": "210e1c41-96d0-11f1-a45e-43fc3d960c3b",
+					"levelId": 17,
+					"layerDefUid": 4,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 6229455,
+					"overrideTilesetUid": 8,
+					"gridTiles": [
+						{ "px": [256,128], "src": [32,0], "f": 0, "t": 1, "d": [88], "a": 1 },
+						{ "px": [352,128], "src": [32,0], "f": 0, "t": 1, "d": [91], "a": 1 },
+						{ "px": [256,224], "src": [32,64], "f": 0, "t": 9, "d": [148], "a": 1 },
+						{ "px": [352,224], "src": [64,64], "f": 0, "t": 10, "d": [151], "a": 1 },
+						{ "px": [288,256], "src": [64,32], "f": 0, "t": 6, "d": [169], "a": 1 },
+						{ "px": [320,256], "src": [32,32], "f": 0, "t": 5, "d": [170], "a": 1 }
+					],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "IntGrid",
+					"__type": "IntGrid",
+					"__cWid": 40,
+					"__cHei": 30,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "210e4350-96d0-11f1-a45e-ffae73b837f4",
+					"levelId": 17,
+					"layerDefUid": 5,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0
+					],
+					"autoLayerTiles": [],
+					"seed": 1991658,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": [ { "levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d", "dir": "e" }, { "levelIid": "50439930-96d0-11f1-a0e6-a1c3d17bd830", "dir": "se" } ]
 		}
 	],
 	"worlds": [],

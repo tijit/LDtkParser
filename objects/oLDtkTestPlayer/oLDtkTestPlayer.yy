@@ -11,8 +11,8 @@
   "name":"oLDtkTestPlayer",
   "overriddenProperties":[],
   "parent":{
-    "name":"graph testing",
-    "path":"folders/graph testing.yy",
+    "name":"wrapper demo objects",
+    "path":"folders/LDtkWrapper/wrapper demo objects.yy",
   },
   "parentObjectId":null,
   "persistent":true,
