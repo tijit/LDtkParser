@@ -75,7 +75,7 @@ global.ldtk_world_info= {// World and Level info is loaded here
     layout: "",
     
 	// call buildLevelNameMap(), set first parameter to true if live reloading
-	level_name_map: undefined, // key: level.iid, value: name (level.identifier)
+	level_name_map: ds_map_create(), // key: level.iid, value: name (level.identifier)
 	level_name_array: undefined,
 	
     level: {
@@ -195,11 +195,11 @@ function LDtkLoad(level_name=undefined) {
 	
 	#endregion
 	
-	#region tijit wrapper stuff
+	#region wrapper data structures
 	
 	// wrapper functions, contain a static to make sure they only run once
-	buildLevelNameMap( , data);
-	buildWorldCoordinateMatrix( , data);
+	LDtkBuildLevelNameMap( , data);
+	LDtkBuildWorldCoordinateMatrix( , data);
 	
 	#endregion
 	

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"LDtk_wrapper_funcs",
   "parent":{
-    "name":"wrapper",
-    "path":"folders/graph testing/wrapper.yy",
+    "name":"LDtkWrapper",
+    "path":"folders/LDtkWrapper.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

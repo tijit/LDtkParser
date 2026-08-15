@@ -1,16 +1,16 @@
 {
   "FolderOrderSettings":[
-    {"name":"graph testing","order":3,"path":"folders/graph testing.yy",},
-    {"name":"wrapper","order":4,"path":"folders/graph testing/wrapper.yy",},
-    {"name":"LDtkParser Demo","order":2,"path":"folders/LDtkParser Demo.yy",},
+    {"name":"graph testing","order":5,"path":"folders/graph testing.yy",},
+    {"name":"LDtkWrapper","order":6,"path":"folders/LDtkWrapper.yy",},
+    {"name":"LDtkParser Demo","order":4,"path":"folders/LDtkParser Demo.yy",},
     {"name":"Rooms","order":5,"path":"folders/LDtkParser Demo/Rooms.yy",},
     {"name":"Sprites","order":7,"path":"folders/LDtkParser Demo/Sprites.yy",},
     {"name":"Tilesets","order":8,"path":"folders/LDtkParser Demo/Tilesets.yy",},
-    {"name":"LDtkParser","order":1,"path":"folders/LDtkParser.yy",},
+    {"name":"LDtkParser","order":3,"path":"folders/LDtkParser.yy",},
   ],
   "ResourceOrderSettings":[
-    {"name":"Arrow","order":2,"path":"objects/Arrow/Arrow.yy",},
-    {"name":"Door","order":1,"path":"objects/Door/Door.yy",},
+    {"name":"LDtkTestArrow","order":2,"path":"objects/LDtkTestArrow/LDtkTestArrow.yy",},
+    {"name":"LDtkTestDoor","order":1,"path":"objects/LDtkTestDoor/LDtkTestDoor.yy",},
     {"name":"oEmpty","order":1,"path":"objects/oEmpty/oEmpty.yy",},
     {"name":"oLDtk_test","order":2,"path":"objects/oLDtk_test/oLDtk_test.yy",},
     {"name":"oLDtkRoomResizer","order":2,"path":"objects/oLDtkRoomResizer/oLDtkRoomResizer.yy",},

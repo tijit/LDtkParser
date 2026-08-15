@@ -8,8 +8,8 @@
   "name":"oLDtkRoomResizer",
   "overriddenProperties":[],
   "parent":{
-    "name":"wrapper",
-    "path":"folders/graph testing/wrapper.yy",
+    "name":"LDtkWrapper",
+    "path":"folders/LDtkWrapper.yy",
   },
   "parentObjectId":null,
   "persistent":false,

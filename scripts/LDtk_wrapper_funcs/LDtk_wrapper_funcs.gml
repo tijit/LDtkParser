@@ -1,5 +1,5 @@
 /// @param {any} key a (string) level name, (string) iid, (integer) array index, (struct) destination
-function loadLevel(key) {
+function LDtkLoadLevel(key) {
 	var info = global.ldtk_world_info;
 	
 	var name = undefined;
@@ -35,13 +35,14 @@ function loadLevel(key) {
 	room_goto(rLDtkLoader);
 }
 
-/// @desc (room-relative) retrieve level name at (px,py) or undefined
-function levelAtPosition(px, py) {
+/// (room-relative) retrieve level name at (px,py) or undefined
+/// note: currently only designed to work without different level "depths"
+function LDtkLevelAtPosition(px, py) {
 	var w = global.ldtk_world_info.level[$ global.__ldtk_config.level_name];
-	return levelAtPositionAbsolute(px - w.world.x, py - w.world.y);
+	return LDtkLevelAtPositionAbsolute(px - w.x, py - w.y);
 }
 
-function levelAtPositionAbsolute(px, py) {
+function LDtkLevelAtPositionAbsolute(px, py) {
 	static coords = __LDtk_world_coords();
 	
 	var xx = px div coords.gw - coords.xmin;
@@ -63,7 +64,7 @@ function levelAtPositionAbsolute(px, py) {
 	return undefined;
 }
 
-function buildLevelNameMap(_forceReload = false, _ldtkMapData = undefined) {
+function LDtkBuildLevelNameMap(_forceReload = false, _ldtkMapData = undefined) {
 	static built = false;
 	
 	if (built || !_forceReload) return;
@@ -102,7 +103,7 @@ function buildLevelNameMap(_forceReload = false, _ldtkMapData = undefined) {
 	}
 }
 
-function buildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = undefined) {
+function LDtkBuildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = undefined) {
 	static coords = __LDtk_world_coords();
 	static built = false;
 	
@@ -154,10 +155,10 @@ function buildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = undefin
 		
 		global.ldtk_world_info.level[$ lev.identifier] ??= {};
 		var info = global.ldtk_world_info.level[$ lev.identifier];
-		info.world.x = lev.worldX;
-		info.world.y = lev.worldY;
-		info.world.width = x1-x0;
-		info.world.height = y1-y0;
+		info.x = lev.worldX;
+		info.y = lev.worldY;
+		info.width = x1-x0;
+		info.height = y1-y0;
 		
 		
 	}
