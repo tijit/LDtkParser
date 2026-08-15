@@ -45,8 +45,8 @@ function LDtkLevelAtPosition(px, py) {
 function LDtkLevelAtPositionAbsolute(px, py) {
 	static coords = __LDtk_world_coords();
 	
-	var xx = px div coords.gw - coords.xmin;
-	var yy = py div coords.gh - coords.ymin;
+	var xx = floor(px / coords.gw) - coords.xmin;
+	var yy = floor(py / coords.gh) - coords.ymin;
 	
 	var ind = undefined;
 	
@@ -174,14 +174,12 @@ function LDtkBuildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = und
 		lev_info.y = lev.worldY;
 		lev_info.width = x1-x0;
 		lev_info.height = y1-y0;
-		
-		
 	}
 	
-	x0 = x0 div gw;
-	x1 = x1 div gw;
-	y0 = y0 div gh;
-	y1 = y1 div gh;
+	x0 = floor(x0 / gw);
+	x1 = floor(x1 / gw);
+	y0 = floor(y0 / gh);
+	y1 = floor(y1 / gh);
 	
 	var w = (x1 - x0);
 	var h = (y1 - y0);
@@ -194,13 +192,15 @@ function LDtkBuildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = und
 	coords.ymax = y1;
 	coords.height = h;
 	
+	__LDtkTrace($"level matrix dimensions: ({x0},{y0}) -> ({x1},{y1})");
+	
 	var arr = [ ];
 	repeat(w) array_push(arr, array_create(h, -1));
 	
 	for (var i = 0; i < nlevels; i++) {
 		var lev = levels[i];
-		var xx = lev.worldX div gw - x0; repeat(lev.pxWid div gw) {
-			var yy = lev.worldY div gh - y0; repeat(lev.pxHei div gh) {
+		var xx = floor(lev.worldX / gw) - x0; repeat(lev.pxWid div gw) {
+			var yy = floor(lev.worldY / gh) - y0; repeat(lev.pxHei div gh) {
 				arr[xx][yy] = i;
 				yy++;
 			}

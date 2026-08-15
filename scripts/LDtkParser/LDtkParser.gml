@@ -783,7 +783,7 @@ function LDtkLoad(level_name=undefined) {
 		}
 	}
 	
-	__LDtkTrace($"resolved reference count: {resolvedRefsCount}");
+	__LDtkTrace($"resolved references: {resolvedRefsCount}");
 	
 	#endregion
 	
