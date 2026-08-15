@@ -38,8 +38,8 @@ function LDtkLoadLevel(key) {
 /// (room-relative) retrieve level name at (px,py) or undefined
 /// note: currently only designed to work without different level "depths"
 function LDtkLevelAtPosition(px, py) {
-	var w = global.ldtk_world_info.level[$ global.__ldtk_config.level_name];
-	return LDtkLevelAtPositionAbsolute(px + w.x, py + w.y);
+	var lev_info = global.ldtk_world_info.level[$ global.__ldtk_config.level_name];
+	return LDtkLevelAtPositionAbsolute(px + lev_info.x, py + lev_info.y);
 }
 
 function LDtkLevelAtPositionAbsolute(px, py) {
@@ -50,14 +50,15 @@ function LDtkLevelAtPositionAbsolute(px, py) {
 	
 	var ind = undefined;
 	
-	// this is super lazy but easier than checking array sizes
 	if (xx >= 0 && xx < array_length(coords.levelPositionMatrix)) {
 		if (yy >= 0 && yy < array_length(coords.levelPositionMatrix[xx])) {
 			ind = coords.levelPositionMatrix[xx][yy];
 		}
 	}
 	
-	if (ind != undefined && ind != -1) {
+	ind ??= -1;
+	
+	if (ind != -1) {
 		return global.ldtk_world_info.level_name_array[ind];
 	}
 	
@@ -168,11 +169,11 @@ function LDtkBuildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = und
 		y1 = max(lev.worldY + lev.pxHei, y1);
 		
 		global.ldtk_world_info.level[$ lev.identifier] ??= {};
-		var info = global.ldtk_world_info.level[$ lev.identifier];
-		info.x = lev.worldX;
-		info.y = lev.worldY;
-		info.width = x1-x0;
-		info.height = y1-y0;
+		var lev_info = global.ldtk_world_info.level[$ lev.identifier];
+		lev_info.x = lev.worldX;
+		lev_info.y = lev.worldY;
+		lev_info.width = x1-x0;
+		lev_info.height = y1-y0;
 		
 		
 	}
@@ -209,8 +210,10 @@ function LDtkBuildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = und
 	
 	coords.levelPositionMatrix = arr;
 	var str = string(arr);
-	str = string_replace_all(str, ",[", ",\n[");
-	show_debug_message($"level position matrix:\n{str}");
+	str = string_replace_all(str, "[ [", "[");
+	str = string_replace_all(str, "] ]", "]");
+	str = string_replace_all(str, ",[", "\n[");
+	__LDtkTrace($"level position matrix:\n{str}");
 }
 
 

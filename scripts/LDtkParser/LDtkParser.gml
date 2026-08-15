@@ -242,8 +242,8 @@ function LDtkLoad(level_name=undefined) {
 	
 	// note to evoleo: u canot set the size of a room you are already in,
 	// so this does nothing
-	room_set_width(room, level_w)
-	room_set_height(room, level_h)
+	//room_set_width(room, level_w)
+	//room_set_height(room, level_h)
 	
 	room_width = level_w
 	room_height = level_h

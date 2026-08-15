@@ -608,6 +608,54 @@
 							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 16, "realEditorValues": [null] }],
 							"__worldX": 144,
 							"__worldY": 400
+						},
+						{
+							"__identifier": "LDtkTestArrow",
+							"__grid": [7,15],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
+							"__smartColor": "#676767",
+							"iid": "b57379e0-96d0-11f1-a45e-237ad4163834",
+							"width": 16,
+							"height": 16,
+							"defUid": 13,
+							"px": [120,248],
+							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
+								"entityIid": "b5e1a500-96d0-11f1-a45e-eb7ccf56dd54",
+								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
+								"levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d",
+								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
+							}, "__tile": null, "defUid": 15, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["b5e1a500-96d0-11f1-a45e-eb7ccf56dd54"]
+							}] }],
+							"__worldX": 120,
+							"__worldY": 248
+						},
+						{
+							"__identifier": "LDtkTestArrow",
+							"__grid": [12,15],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": { "tilesetUid": 14, "x": 64, "y": 80, "w": 16, "h": 16 },
+							"__smartColor": "#676767",
+							"iid": "b5e1a500-96d0-11f1-a45e-eb7ccf56dd54",
+							"width": 16,
+							"height": 16,
+							"defUid": 13,
+							"px": [200,248],
+							"fieldInstances": [{ "__identifier": "target", "__type": "EntityRef", "__value": {
+								"entityIid": "b57379e0-96d0-11f1-a45e-237ad4163834",
+								"layerIid": "8aadeef0-96d0-11f1-a0e6-115b4e982eb0",
+								"levelIid": "103c90e0-96d0-11f1-a0e6-f759489b5d2d",
+								"worldIid": "103c69d1-96d0-11f1-a0e6-59acd366f85b"
+							}, "__tile": null, "defUid": 15, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["b57379e0-96d0-11f1-a45e-237ad4163834"]
+							}] }],
+							"__worldX": 200,
+							"__worldY": 248
 						}
 					]
 				},

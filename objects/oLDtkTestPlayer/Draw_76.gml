@@ -1,4 +1,5 @@
-var gw = __LDtk_world_coords().gw, gh = __LDtk_world_coords().gh;
+var gw = __LDtk_world_coords().gw;
+var gh = __LDtk_world_coords().gh;
 
 var vx = floor(x/gw) * gw;
 var vy = floor(y/gh) * gh;

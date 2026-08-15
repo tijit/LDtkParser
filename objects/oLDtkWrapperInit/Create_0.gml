@@ -26,4 +26,5 @@ LDtkConfig({
 // load once to init some data
 LDtkLoad("nothingmapthatdoesnotexist");
 
-LDtkLoadLevel("Level_0");
+//LDtkLoadLevel("Level_0");
+LDtkLoadLevel(0);
