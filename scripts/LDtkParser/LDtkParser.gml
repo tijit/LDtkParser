@@ -76,7 +76,7 @@ global.ldtk_world_info= {// World and Level info is loaded here
     
 	// call buildLevelNameMap(), set first parameter to true if live reloading
 	level_name_map: ds_map_create(), // key: level.iid, value: name (level.identifier)
-	level_name_array: undefined,
+	level_name_array: [],
 	
     level: {
     /* Inside here will be the data for each level.
@@ -339,6 +339,8 @@ function LDtkLoad(level_name=undefined) {
 					var entity = this_layer.entityInstances[e]
 					var entity_name = entity.__identifier
 					
+					entity_graph.addVertex(entity.iid);
+					
 					#region Match with a GM object
 					
 					var obj_name = config.mappings.entities[$ (entity_name)]
@@ -430,7 +432,6 @@ function LDtkLoad(level_name=undefined) {
 								
 								if (is_struct(field_value)) {
 									ref_iid = field_value.entityIid;
-									show_debug_message($"field_value.levelIid: {field_value.levelIid}");
 									ref_level = global.ldtk_world_info.level_name_map[? field_value.levelIid];
 									
 									entity_graph.insertEdge(entity.iid, field_value.entityIid, gm_field_name);
@@ -473,7 +474,7 @@ function LDtkLoad(level_name=undefined) {
 					
 					#endregion
 					
-					__LDtkTrace("Loaded Entity! GM instance id=%", inst)
+					//__LDtkTrace("Loaded Entity! GM instance id=%", inst)
 				}
 				
 				__LDtkTrace("Loaded an Entities Layer! name=%, gm_name=%", _layer_name, gm_layer_name)
@@ -731,6 +732,7 @@ function LDtkLoad(level_name=undefined) {
 	#region A workaround for entity fields
 	
 	var unresolvedRefs = {};
+	var resolvedRefsCount = 0;
 	// process the graph: get strongly connected components
 	// which makes a tree/DAG 
 	// and sorts entity iids into a sensible instantiation order
@@ -758,15 +760,19 @@ function LDtkLoad(level_name=undefined) {
 		var inst = instance_create_layer(ent.x, ent.y, ent.gm_layer_id, ent.object_id, ent.fields);
 		ent.gm_instance_id = inst;
 		
+		__LDtkTrace($"Loaded Entity! GM instance id=% ({ent.object_id})", inst);
+		
 		if (unresolvedRefs[$ iid] != undefined) {
+			resolvedRefsCount++;
 			var arr = unresolvedRefs[$ iid];
 			while (array_length(arr) > 0) {
 				var next = array_pop(arr);
 				variable_instance_set(entity_references[$ next.iid].gm_instance_id, next.gm_field_name, inst);
 			}
 		}
-		
 	}
+	
+	__LDtkTrace($"resolved reference count: {resolvedRefsCount}");
 	
 	#endregion
 	

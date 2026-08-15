@@ -32,14 +32,14 @@ function LDtkLoadLevel(key) {
 	}
 	
 	global.__ldtk_config.level_name = name;
-	room_goto(rLDtkLoader);
+	room_goto(rLDtkWrapperGame);
 }
 
 /// (room-relative) retrieve level name at (px,py) or undefined
 /// note: currently only designed to work without different level "depths"
 function LDtkLevelAtPosition(px, py) {
 	var w = global.ldtk_world_info.level[$ global.__ldtk_config.level_name];
-	return LDtkLevelAtPositionAbsolute(px - w.x, py - w.y);
+	return LDtkLevelAtPositionAbsolute(px + w.x, py + w.y);
 }
 
 function LDtkLevelAtPositionAbsolute(px, py) {
@@ -51,23 +51,36 @@ function LDtkLevelAtPositionAbsolute(px, py) {
 	var ind = undefined;
 	
 	// this is super lazy but easier than checking array sizes
-	try {
-		ind = coords.levelPositionMatrix[xx][yy];
-	}
-	catch (e) {
+	if (xx >= 0 && xx < array_length(coords.levelPositionMatrix)) {
+		if (yy >= 0 && yy < array_length(coords.levelPositionMatrix[xx])) {
+			ind = coords.levelPositionMatrix[xx][yy];
+		}
 	}
 	
-	if (ind != undefined) {
+	if (ind != undefined && ind != -1) {
 		return global.ldtk_world_info.level_name_array[ind];
 	}
 	
 	return undefined;
 }
 
+function LDtkGetLevelTranslation(lev0, lev1) {
+	var x0 = global.ldtk_world_info.level[$ lev0].x;
+	var y0 = global.ldtk_world_info.level[$ lev0].y;
+	
+	var x1 = global.ldtk_world_info.level[$ lev1].x;
+	var y1 = global.ldtk_world_info.level[$ lev1].y;
+	
+	return {
+		dx: x0-x1,
+		dy: y0-y1,
+	}
+}
+
 function LDtkBuildLevelNameMap(_forceReload = false, _ldtkMapData = undefined) {
 	static built = false;
 	
-	if (built || !_forceReload) return;
+	if (built && !_forceReload) return;
 	built = true;
 	
 	var ldtk;
@@ -90,16 +103,17 @@ function LDtkBuildLevelNameMap(_forceReload = false, _ldtkMapData = undefined) {
 		}
 	}
 	
-	global.ldtk_world_info.level_name_map ??= ds_map_create();
-	ds_map_clear(global.ldtk_world_info.level_name_map);
-	global.ldtk_world_info.level_name_array = [];
+	var info = global.ldtk_world_info;
+	info.level_name_map ??= ds_map_create();
+	ds_map_clear(info.level_name_map);
+	array_resize(info.level_name_array, 0);
 	for(var i = 0; i < array_length(ldtk.levels); ++i) {
 		var _level = ldtk.levels[i]
 		var _level_name = _level.identifier
 		
 		var _level_iid = _level.iid;
-		global.ldtk_world_info.level_name_map[? _level_iid] = _level_name;
-		global.ldtk_world_info.level_name_array[i] = _level_name;
+		info.level_name_map[? _level_iid] = _level_name;
+		info.level_name_array[i] = _level_name;
 	}
 }
 
@@ -174,6 +188,7 @@ function LDtkBuildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = und
 	coords.xmin = x0;
 	coords.xmax = x1;
 	coords.width = w;
+	
 	coords.ymin = y0;
 	coords.ymax = y1;
 	coords.height = h;
@@ -186,11 +201,16 @@ function LDtkBuildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = und
 		var xx = lev.worldX div gw - x0; repeat(lev.pxWid div gw) {
 			var yy = lev.worldY div gh - y0; repeat(lev.pxHei div gh) {
 				arr[xx][yy] = i;
+				yy++;
 			}
+			xx++;
 		}
 	}
 	
 	coords.levelPositionMatrix = arr;
+	var str = string(arr);
+	str = string_replace_all(str, ",[", ",\n[");
+	show_debug_message($"level position matrix:\n{str}");
 }
 
 

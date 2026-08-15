@@ -330,6 +330,7 @@ function __ldtk_ent_graph() constructor {
 				array_push(__order, v0);
 				var si = vertexDat[v0].scc;
 				if (array_contains(condensedVerts, si)) {
+					array_delete(condensedVerts, array_get_index(condensedVerts, si), 1);
 					for (var i = 0; i < array_length(strongComponents[si]); i++) {
 						var sv = strongComponents[si][i];
 						if (!array_contains(__order, sv)) array_push(__order, sv);
