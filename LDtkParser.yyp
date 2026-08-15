@@ -34,10 +34,10 @@
   "resources":[
     {"id":{"name":"Arrow","path":"objects/Arrow/Arrow.yy",},},
     {"id":{"name":"Door","path":"objects/Door/Door.yy",},},
-    {"id":{"name":"LDtkRoomResizer","path":"objects/LDtkRoomResizer/LDtkRoomResizer.yy",},},
     {"id":{"name":"oEmpty","path":"objects/oEmpty/oEmpty.yy",},},
     {"id":{"name":"oLDtk_test","path":"objects/oLDtk_test/oLDtk_test.yy",},},
     {"id":{"name":"oLDtk","path":"objects/oLDtk/oLDtk.yy",},},
+    {"id":{"name":"oLDtkRoomResizer","path":"objects/oLDtkRoomResizer/oLDtkRoomResizer.yy",},},
     {"id":{"name":"oLink","path":"objects/oLink/oLink.yy",},},
     {"id":{"name":"Player","path":"objects/Player/Player.yy",},},
     {"id":{"name":"rLDtkLoader","path":"rooms/rLDtkLoader/rLDtkLoader.yy",},},

@@ -11,9 +11,9 @@
   "ResourceOrderSettings":[
     {"name":"Arrow","order":2,"path":"objects/Arrow/Arrow.yy",},
     {"name":"Door","order":1,"path":"objects/Door/Door.yy",},
-    {"name":"LDtkRoomResizer","order":2,"path":"objects/LDtkRoomResizer/LDtkRoomResizer.yy",},
     {"name":"oEmpty","order":1,"path":"objects/oEmpty/oEmpty.yy",},
     {"name":"oLDtk_test","order":2,"path":"objects/oLDtk_test/oLDtk_test.yy",},
+    {"name":"oLDtkRoomResizer","order":2,"path":"objects/oLDtkRoomResizer/oLDtkRoomResizer.yy",},
     {"name":"oLink","order":3,"path":"objects/oLink/oLink.yy",},
     {"name":"rLDtkLoader","order":1,"path":"rooms/rLDtkLoader/rLDtkLoader.yy",},
     {"name":"LDtk_EntGraph_funcs","order":4,"path":"scripts/LDtk_EntGraph_funcs/LDtk_EntGraph_funcs.yy",},

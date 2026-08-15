@@ -1,21 +1,29 @@
-/// @param {any} key a (string) level name, iid, or (integer) array index
+/// @param {any} key a (string) level name, (string) iid, (integer) array index, (struct) destination
 function loadLevel(key) {
 	var info = global.ldtk_world_info;
 	
 	var name = undefined;
 	
-	if (is_real(key)) {
+	if (is_string(key)) {
+		if (info.level[$ key] != undefined) {
+			// string level name
+			name = key;
+		}
+		else if (info.level_name_map[? key] != undefined) {
+			// string iid
+			name = info.level_name_map[? key];
+		}
+	}
+	else if (is_real(key)) {
 		if (key >= 0 && key < array_length(info.level_name_array)) {
+			// array index
 			name = info.level_name_array[key];
 		}
 	}
-	else if (is_string(key)) {
-		if (info.level[$ key] != undefined) {
-			name = key;
-		}
-		else if (info.level_name_map[$ key] != undefined) {
-			name = info.level_name_map[$ key];
-		}
+	else if (is_struct(key)) {
+		// destination struct {levelIid, entIid}
+		name = info.level_name_map[? key.levelIid];
+		// TODO: set spawner entity to key.entIid
 	}
 	
 	if (name == undefined) {
@@ -27,13 +35,13 @@ function loadLevel(key) {
 	room_goto(rLDtkLoader);
 }
 
-/// @desc retrieve level name at (px,py) or undefined
-function levelAtPositionRoomRelative(px, py) {
+/// @desc (room-relative) retrieve level name at (px,py) or undefined
+function levelAtPosition(px, py) {
 	var w = global.ldtk_world_info.level[$ global.__ldtk_config.level_name];
-	return levelAtPosition(px - w.world.x, py - w.world.y);
+	return levelAtPositionAbsolute(px - w.world.x, py - w.world.y);
 }
 
-function levelAtPosition(px, py) {
+function levelAtPositionAbsolute(px, py) {
 	static coords = __LDtk_world_coords();
 	
 	var xx = px div coords.gw - coords.xmin;
@@ -55,7 +63,7 @@ function levelAtPosition(px, py) {
 	return undefined;
 }
 
-function buildLevelNameMap(_forceReload = false) {
+function buildLevelNameMap(_forceReload = false, _ldtkMapData = undefined) {
 	static built = false;
 	
 	if (built || !_forceReload) return;
@@ -63,31 +71,38 @@ function buildLevelNameMap(_forceReload = false) {
 	
 	var ldtk;
 	
-	var fname = global.__ldtk_config.file;
-	try {
-		var buffer = buffer_load(fname);
-		var json = buffer_read(buffer, buffer_string);
-		buffer_delete(buffer);
-		
-		ldtk = json_parse(json);
+	// ldtk map data can be passed in as an argument or just loaded from file
+	if (_ldtkMapData != undefined) {
+		ldtk = _ldtkMapData;
 	}
-	catch (e) {
-		throw $"error loading file: {fname}";
+	else {
+		var fname = global.__ldtk_config.file;
+		try {
+			var buffer = buffer_load(fname);
+			var json = buffer_read(buffer, buffer_string);
+			buffer_delete(buffer);
+			
+			ldtk = json_parse(json);
+		}
+		catch (e) {
+			throw $"error loading file: {fname}";
+		}
 	}
 	
-	global.ldtk_world_info.level_name_map = {};
+	global.ldtk_world_info.level_name_map ??= ds_map_create();
+	ds_map_clear(global.ldtk_world_info.level_name_map);
 	global.ldtk_world_info.level_name_array = [];
 	for(var i = 0; i < array_length(ldtk.levels); ++i) {
 		var _level = ldtk.levels[i]
 		var _level_name = _level.identifier
 		
 		var _level_iid = _level.iid;
-		global.ldtk_world_info.level_name_map[$ _level_iid] = _level_name;
+		global.ldtk_world_info.level_name_map[? _level_iid] = _level_name;
 		global.ldtk_world_info.level_name_array[i] = _level_name;
 	}
 }
 
-function buildWorldCoordinateMatrix(_forceReload = false) {
+function buildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = undefined) {
 	static coords = __LDtk_world_coords();
 	static built = false;
 	
@@ -96,19 +111,24 @@ function buildWorldCoordinateMatrix(_forceReload = false) {
 	
 	built = true;
 	
-	var fname = global.__ldtk_config.file;
-	
 	var ldtk;
 	
-	try {
-		var buffer = buffer_load(fname);
-		var json = buffer_read(buffer, buffer_string);
-		buffer_delete(buffer);
-		
-		ldtk = json_parse(json);
+	// ldtk map data can be passed in as an argument or just loaded from file
+	if (_ldtkMapData != undefined) {
+		ldtk = _ldtkMapData;
 	}
-	catch (e) {
-		throw $"error loading file: {fname}";
+	else {
+		var fname = global.__ldtk_config.file;
+		try {
+			var buffer = buffer_load(fname);
+			var json = buffer_read(buffer, buffer_string);
+			buffer_delete(buffer);
+			
+			ldtk = json_parse(json);
+		}
+		catch (e) {
+			throw $"error loading file: {fname}";
+		}
 	}
 	
 	var gw = ldtk.worldGridWidth;
@@ -177,3 +197,4 @@ function __LDtk_world_coords() {
 	static dat = {};
 	return dat;
 }
+

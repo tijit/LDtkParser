@@ -165,6 +165,8 @@ function LDtkMappings(mappings) {
 function LDtkLoad(level_name=undefined) {
 	__LDtkTrace("Starting to load!")
 	
+	
+	
 	var config = global.__ldtk_config
 	
 	#region Find the file
@@ -192,11 +194,18 @@ function LDtkLoad(level_name=undefined) {
 	var data = json_parse(json)
 	
 	#endregion
+	
+	#region tijit wrapper stuff
+	
+	// wrapper functions, contain a static to make sure they only run once
+	buildLevelNameMap( , data);
+	buildWorldCoordinateMatrix( , data);
+	
+	#endregion
+	
 	#region Find the current level
 	
 	var level = undefined
-	
-	
 	
 	for(var i = 0; i < array_length(data.levels); ++i) {
 		var _level = data.levels[i]
@@ -421,7 +430,8 @@ function LDtkLoad(level_name=undefined) {
 								
 								if (is_struct(field_value)) {
 									ref_iid = field_value.entityIid;
-									ref_level = global.ldtk_world_info.level_name_map[$ field_value.levelIid];
+									show_debug_message($"field_value.levelIid: {field_value.levelIid}");
+									ref_level = global.ldtk_world_info.level_name_map[? field_value.levelIid];
 									
 									entity_graph.insertEdge(entity.iid, field_value.entityIid, gm_field_name);
 								}
