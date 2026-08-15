@@ -5,11 +5,8 @@ var d = 0;
 d += keyboard_check(vk_down) ? 1 : 0;
 d -= keyboard_check(vk_up) ? 1 : 0;
 
-x += 8 * r;
-y += 8 * d;
-
-//view_xview[0] = floor(x/640)*640;
-//view_yview[0] = floor(y/480)*480;
+x += 6 * r;
+y += 6 * d;
 
 if (keyboard_check_pressed(vk_space)) {
 	var p = instance_place(x, y, oLDtkTestDoor);
@@ -35,8 +32,6 @@ if (lev != undefined && lev != global.__ldtk_config.level_name) {
 	var translate = LDtkGetLevelTranslation(global.__ldtk_config.level_name, lev);
 	x += translate.dx;
 	y += translate.dy;
-	
-	show_debug_message($"shifting player by {translate}");
 	
 	LDtkLoadLevel(lev);
 }

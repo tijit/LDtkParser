@@ -579,7 +579,7 @@
 						},
 						{
 							"__identifier": "LDtkTestDoor",
-							"__grid": [19,23],
+							"__grid": [29,23],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": { "tilesetUid": 14, "x": 272, "y": 208, "w": 16, "h": 16 },
@@ -588,10 +588,26 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 12,
-							"px": [304,368],
-							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 16, "realEditorValues": [] }],
-							"__worldX": 304,
+							"px": [464,368],
+							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 16, "realEditorValues": [null] }],
+							"__worldX": 464,
 							"__worldY": 368
+						},
+						{
+							"__identifier": "LDtkTestDoor",
+							"__grid": [9,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 14, "x": 272, "y": 208, "w": 16, "h": 16 },
+							"__smartColor": "#000000",
+							"iid": "40d28330-96d0-11f1-a45e-6f5510c8307f",
+							"width": 32,
+							"height": 32,
+							"defUid": 12,
+							"px": [144,400],
+							"fieldInstances": [{ "__identifier": "destination", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 16, "realEditorValues": [null] }],
+							"__worldX": 144,
+							"__worldY": 400
 						}
 					]
 				},
