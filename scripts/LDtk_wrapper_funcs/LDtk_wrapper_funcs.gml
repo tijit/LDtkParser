@@ -1,4 +1,4 @@
-/// @param {any} key a (string) level name, (string) iid, (integer) array index, (struct) destination
+/// @param {any} key a (string) level name, (string) iid, (integer) array index, (struct) destination {levelIid, entityIid}
 function LDtkLoadLevel(key) {
 	var info = global.ldtk_world_info;
 	
@@ -21,7 +21,7 @@ function LDtkLoadLevel(key) {
 		}
 	}
 	else if (is_struct(key)) {
-		// destination struct {levelIid, entotyIid}
+		// destination struct {levelIid, entityIid}
 		name = info.level_name_map[? key.levelIid];
 		global.ldtk_world_info.spawn_entity = key.entityIid;
 	}

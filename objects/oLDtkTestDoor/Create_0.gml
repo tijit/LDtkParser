@@ -4,3 +4,14 @@ spawnPlayer = function() {
 		y = other.y + 16;
 	}
 };
+
+warpPlayer = function() {
+	if (!is_struct(destination)) {
+		with (destination) {
+			spawnPlayer();
+		}
+	}
+	else {
+		LDtkLoadLevel(destination);
+	}
+};

@@ -11,18 +11,11 @@ y += 6 * d;
 if (keyboard_check_pressed(vk_space)) {
 	var p = instance_place(x, y, oLDtkTestDoor);
 	if (p != noone) {
-		if (!is_struct(p.destination)) {
-			with (p.destination) {
-				spawnPlayer();
-			}
-		}
-		else {
-			LDtkLoadLevel(p.destination);
-		}
+		p.warpPlayer();
 		exit;
 	}
 	else {
-		show_debug_message("no door");
+		//show_debug_message("no door");
 	}
 }
 
