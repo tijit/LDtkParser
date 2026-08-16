@@ -1,9 +1,14 @@
+// REMEMBER TO TURN ON "disable file system sandbox" WHEN USING LIVE UPDATING
+// ...and to set this macro to 0 when building the game!
+#macro LDTK_LIVE 0
+
 global.__ldtk_config = {
 	file: "", // the project file
 	level_name: "", // the priority is: argument passed into LDtkLoad > config.level_name > current room level name
 	live_frequency: 15,
 	
-	escape_fields: true, // write loaded fields/variables into isolated struct to be reloaded at create event
+	// deprecated
+	escape_fields: false, // write loaded fields/variables into isolated struct to be reloaded at create event
 						 // (so that they don't get overwritten by Variable Definitions)
 						 // you will have to call LDtkReloadFields() somewhere in the Create Event
 	
@@ -179,27 +184,37 @@ function LDtkLoad(level_name=undefined) {
 	}
 	
 	var file = config.file
-	if (!file_exists(file)) {
-		throw "Warning! LDtk project file is not specified or file does not exist! (" + string(file) + ")"
-		return -1
-	}
+	// try/catch instead for GMRT compat
+	//if (!file_exists(file)) {
+		//throw "Warning! LDtk project file is not specified or file does not exist! (" + string(file) + ")"
+		//return -1
+	//}
 	
 	#endregion
 	#region Load the file contents
 	
-	var buffer = buffer_load(file)
-	var json = buffer_read(buffer, buffer_string)
-	buffer_delete(buffer)
+	var data = {};
 	
-	var data = json_parse(json)
+	try {
+		var buffer = buffer_load(file)
+		var json = buffer_read(buffer, buffer_string)
+		buffer_delete(buffer)
+		data = json_parse(json)
+	}
+	catch (e) {
+		throw "Warning! LDtk project file is not specified or file does not exist! (" + string(file) + ")"
+		return -1
+	}
 	
 	#endregion
 	
 	#region wrapper data structures
 	
 	// wrapper functions, contain a static to make sure they only run once
-	LDtkBuildLevelNameMap( , data);
-	LDtkBuildWorldCoordinateMatrix( , data);
+	// or forced if LDTK_LIVE
+	var _forceRebuild = (LDTK_LIVE == 1);
+	LDtkBuildLevelNameMap(_forceRebuild , data);
+	LDtkBuildWorldCoordinateMatrix(_forceRebuild , data);
 	
 	#endregion
 	
@@ -833,6 +848,7 @@ function LDtkLive(level_name) {
 ///					You don't need this in most cases
 ///					You would want to call this in the Create Event
 ///					Only works if __ldtk_config.escape_fields is set to `true`
+/// @deprecated
 function LDtkReloadFields() {
 	if (!global.__ldtk_config.escape_fields) {
 		__LDtkTrace("Warning: LDtkReloadFields() is called, but the `escape fields` config is turned off.\Did you mean to enable the config or not call the function? (Variables are loaded automatically by default)")

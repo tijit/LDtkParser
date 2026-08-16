@@ -3,7 +3,6 @@
   "%Name":"oLDtkWrapper",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":4,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"oLDtkWrapper",
@@ -12,7 +11,10 @@
     "name":"LDtkWrapper",
     "path":"folders/LDtkWrapper.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oLDtk",
+    "path":"objects/oLDtk/oLDtk.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

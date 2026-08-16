@@ -1,0 +1,1 @@
+// override, first time only config is set in oLDtkWrapperInit

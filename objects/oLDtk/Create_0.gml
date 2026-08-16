@@ -1,9 +1,6 @@
 /// @desc Configs
 
-// REMEMBER TO TURN ON "disable file system sandbox" WHEN USING LIVE UPDATING
-// ...and to set this macro to 0 when building the game!
-#macro LDTK_LIVE 0
-
+// LDTK_LIVE macro moved to first line of LDtkParser script
 
 if (LDTK_LIVE) {
     

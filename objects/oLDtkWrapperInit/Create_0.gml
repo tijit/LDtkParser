@@ -19,12 +19,33 @@ LDtkMappings({
 });
 
 LDtkConfig({
-	file: "WrapperTests.ldtk",
-	level_name: "Level_0"
-})
+	fname: "WrapperTests.ldtk",
+	path_live: $"{filename_dir(GM_project_filename)}\\datafiles\\",
+	path_build: "",
+	
+	level_name: "Level_0",
+});
+
+// __LDtkDeepInheritVariables does not cover functions
+with (global.__ldtk_config) {
+	update_file = function() {
+		if (LDTK_LIVE == 1) {
+			file = path_live + fname;
+		}
+		else {
+			file = path_build + fname;
+		}
+		show_debug_message($"ldtk file path: {file}");
+	};
+}
+
+global.__ldtk_config.update_file();
+
+show_debug_message($"ldtk file path: {global.__ldtk_config.file}");
 
 // load once to init some data
-LDtkLoad("nothingmapthatdoesnotexist");
+// there is probably a better way of doing this
+LDtkLoad("__nothingmapthatdoesnotexist__");
 
 //LDtkLoadLevel("Level_0");
 LDtkLoadLevel(0);

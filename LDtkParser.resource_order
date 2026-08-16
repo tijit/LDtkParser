@@ -1,12 +1,12 @@
 {
   "FolderOrderSettings":[
-    {"name":"wrapper demo objects","order":5,"path":"folders/LDtkWrapper/wrapper demo objects.yy",},
     {"name":"LDtkParser Demo","order":4,"path":"folders/LDtkParser Demo.yy",},
     {"name":"Rooms","order":5,"path":"folders/LDtkParser Demo/Rooms.yy",},
     {"name":"Sprites","order":7,"path":"folders/LDtkParser Demo/Sprites.yy",},
     {"name":"Tilesets","order":8,"path":"folders/LDtkParser Demo/Tilesets.yy",},
     {"name":"LDtkParser","order":3,"path":"folders/LDtkParser.yy",},
     {"name":"LDtkWrapper","order":6,"path":"folders/LDtkWrapper.yy",},
+    {"name":"wrapper demo objects","order":5,"path":"folders/LDtkWrapper/wrapper demo objects.yy",},
   ],
   "ResourceOrderSettings":[
     {"name":"oEmpty","order":1,"path":"objects/oEmpty/oEmpty.yy",},
