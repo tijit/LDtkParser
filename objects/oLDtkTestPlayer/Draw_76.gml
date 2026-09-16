@@ -1,3 +1,4 @@
+/// update camera position
 var gw = __LDtk_world_coords().gw;
 var gh = __LDtk_world_coords().gh;
 

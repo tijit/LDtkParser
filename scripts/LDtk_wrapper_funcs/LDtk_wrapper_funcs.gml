@@ -37,6 +37,7 @@ function LDtkLoadLevel(key) {
 
 /// (room-relative) retrieve level name at (px,py) or undefined
 /// note: currently only designed to work without different level "depths"
+/// and with "GridVania" layout - will crash on LinearHor/Ver or Free world layouts
 function LDtkLevelAtPosition(px, py) {
 	var lev_info = global.ldtk_world_info.level[$ global.__ldtk_config.level_name];
 	return LDtkLevelAtPositionAbsolute(px + lev_info.x, py + lev_info.y);
@@ -65,6 +66,10 @@ function LDtkLevelAtPositionAbsolute(px, py) {
 	return undefined;
 }
 
+/// @desc get translation between two levels as struct {dx, dy}
+/// @param {any*} lev0 string name
+/// @param {any*} lev1 
+/// @returns {struct}
 function LDtkGetLevelTranslation(lev0, lev1) {
 	var x0 = global.ldtk_world_info.level[$ lev0].x;
 	var y0 = global.ldtk_world_info.level[$ lev0].y;
@@ -145,6 +150,16 @@ function LDtkBuildWorldCoordinateMatrix(_forceReload = false, _ldtkMapData = und
 		catch (e) {
 			throw $"error loading file: {fname}";
 		}
+	}
+	
+	if (ldtk.worldLayout != "GridVania") {
+		// there are no grid-based "coordinates" to build,
+		// as the levels are either a flat list (in which case it may crash)
+		// or "Free" - do not conform to a grid, in which case this is still doable
+		// but requires a different method and will not be accurate
+		__LDtkTrace($"world layout is {ldtk.worldLayout}! - cannot use automatic level transitions");
+		// if i let this run and do nothing at least it doesnt crash
+		//return;
 	}
 	
 	var gw = ldtk.worldGridWidth;
